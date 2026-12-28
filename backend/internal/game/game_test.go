@@ -35,7 +35,7 @@ func TestPowers(t *testing.T) {
 		{"fire opens harder", d(1, Fire, 1), x[0], [2]int{4, 2}},
 		{"fire beats wind, half more, but wind goes first", d(1, Fire, 1), d(2, Wind, 1), [2]int{6, 3}},
 		{"water softens the first rival", d(1, Water, 1), x[0], [2]int{2, 1}},
-		{"earth shrugs off the first blow", d(1, Earth, 2), d(2, Light, 3), [2]int{4, 1}},
+		{"earth shrugs off the first blow", d(1, Earth, 2), d(2, Light, 3), [2]int{4, 2}},
 		{"light and dark hurt each other", d(1, Dark, 1), x[0], [2]int{3, 3}},
 	} {
 		if got := hit(c.a, c.b); got != c.want {
@@ -49,7 +49,7 @@ func TestPowers(t *testing.T) {
 	}
 	// Light leaves health to the next in line.
 	s, _ = first(t, []Dragon{d(1, Light, 1), d(3, Earth, 1)}, []Dragon{d(2, Fire, 3)})
-	if s[0].Gift[0] != 2 || s[1].From[0] != 7 {
+	if s[0].Gift[0] != 3 || s[1].From[0] != 8 {
 		t.Error("gift", s)
 	}
 	// Dark heals but never past its full health.

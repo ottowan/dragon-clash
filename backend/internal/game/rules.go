@@ -29,6 +29,7 @@ type Rules struct {
 	Damp      [3]int      // water: the first rival it meets blows this much weaker
 	Gift      [3]int      // light: health for the next dragon when it falls
 	Gust      [3]int      // wind: extra on the blow that goes first
+	Scratch   [3]int      // earth: the most the first blow on it can do
 	Drain     [3]int      // dark: health back with every blow
 	Teens     [Rounds]int // chance in 100 that a dragon on offer is a teen
 }
@@ -36,7 +37,7 @@ type Rules struct {
 func Default() *Rules {
 	return &Rules{
 		HP: [3]int{5, 10, 18}, Power: [3]int{2, 4, 7},
-		Blaze: [3]int{2, 3, 5}, Damp: [3]int{1, 1, 2}, Gust: [3]int{1, 2, 3}, Gift: [3]int{2, 5, 9}, Drain: [3]int{1, 2, 3},
+		Blaze: [3]int{2, 3, 5}, Damp: [3]int{1, 1, 2}, Gust: [3]int{1, 2, 3}, Scratch: [3]int{1, 2, 3}, Gift: [3]int{3, 5, 9}, Drain: [3]int{1, 2, 3},
 		Teens: [Rounds]int{0, 0, 0, 20, 25, 30, 35, 40},
 	}
 }

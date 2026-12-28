@@ -57,7 +57,7 @@ func (r *Rules) Fight(teams [2][]Dragon) (steps []Step, winner int, long int64) 
 				n -= r.Damp[you.Age-1]
 			}
 			if you.Element == Earth && !hurt[1-s] {
-				n = 1 // the first blow barely scratches it
+				n = min(n, r.Scratch[you.Age-1])
 			}
 			x.Hit[s] = max(1, n)
 		}

@@ -10,7 +10,7 @@ type Bot struct{ Slip float64 }
 
 var worth = [4]float64{0, 1, 2.3, 5}
 
-// strength is a rough value of a roster: the three best, the reserve, and any kinds worth pairing up.
+// strength is a rough value of a roster: the three best and the reserve.
 func strength(team []Dragon) float64 {
 	t := slices.Clone(team)
 	slices.SortFunc(t, func(a, b Dragon) int { return b.Age - a.Age })
